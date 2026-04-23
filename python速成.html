@@ -1,0 +1,4451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python快速上手教程 - 程序员速成指南</title>
+    <style>
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+            --text: #333;
+            --code-bg: #2d2d2d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --accent: #e91e63;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #1e3a5f);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        /* 移动端菜单 */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* 主容器 */
+        .container {
+            display: flex;
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* 侧边栏目录 */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #ddd;
+            height: calc(100vh - 70px);
+            position: fixed;
+            left: 0;
+            top: 70px;
+            overflow-y: auto;
+            transition: transform 0.3s;
+            z-index: 999;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .sidebar-title {
+            padding: 1rem;
+            font-weight: bold;
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            position: sticky;
+            top: 0;
+            background: white;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .toc-link {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .toc-link:hover {
+            background: #f8f9fa;
+            color: var(--primary);
+            padding-left: 1.3rem;
+        }
+
+        .toc-link.active {
+            background: linear-gradient(90deg, rgba(48,105,152,0.1), transparent);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+
+        .toc-sub {
+            padding-left: 1.5rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        /* 内容章节 */
+        .chapter {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            scroll-margin-top: 90px;
+        }
+
+        .chapter h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chapter h3 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .chapter h4 {
+            color: #333;
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .chapter p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* 代码块 */
+        .code-block {
+            background: #000000;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            position: relative;
+            border: 1px solid #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .code-block code {
+            color: #FFFF00;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            white-space: pre;
+            line-height: 1.6;
+            display: block;
+        }
+
+        /* 代码中的语法高亮 */
+        .code-block code .comment { color: #6a9955; }  /* 绿色注释 */
+        .code-block code .keyword { color: #00BFFF; }  /* 亮蓝关键字 */
+        .code-block code .string { color: #FFA500; }  /* 橙色字符串 */
+        .code-block code .number { color: #FFFF00; }  /* 亮黄数字 */
+        .code-block code .function { color: #FFFF00; }  /* 亮黄函数 */
+        .code-block code .operator { color: #FFFF00; }  /* 亮黄操作符 */
+        .code-block code .builtin { color: #00FF00; }  /* 亮绿内置函数 */
+
+        /* Python语法高亮 */
+        .code-block code .py-keyword { color: #00BFFF; font-weight: bold; }
+        .code-block code .py-string { color: #FFA500; }
+        .code-block code .py-number { color: #FFFF00; }
+        .code-block code .py-comment { color: #6a9955; font-style: italic; }
+        .code-block code .py-function { color: #FFFF00; }
+        .code-block code .py-class { color: #00FF00; }
+        .code-block code .py-decorator { color: #FF69B4; }
+
+        .code-block .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #222;
+            border: 1px solid #444;
+            color: #FFFF00;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .code-block .copy-btn:hover {
+            background: #333;
+        }
+
+        /* 行内代码 */
+        code {
+            padding: 0.1rem 0.3rem;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #FF6600;
+        }
+
+        /* 提示框 */
+        .tip {
+            background: #e7f3ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip.warning {
+            background: #fff3cd;
+            border-left-color: var(--warning);
+        }
+
+        .tip.success {
+            background: #d4edda;
+            border-left-color: var(--success);
+        }
+
+        .tip-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* 表格 */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        td code {
+            padding: 0.05rem 0.2rem;
+            font-size: 0.85em;
+            color: #FF6600;
+        }
+
+        /* 书签 */
+        .bookmark {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 1001;
+        }
+
+        .bookmark-btn {
+            background: var(--secondary);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .bookmark-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .bookmark-panel {
+            position: absolute;
+            bottom: 60px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 1rem;
+            width: 250px;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .bookmark-panel.show {
+            display: block;
+        }
+
+        .bookmark-item {
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bookmark-item:hover {
+            background: #f0f0f0;
+        }
+
+        .bookmark-item span {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .bookmark-delete {
+            color: #dc3545;
+            cursor: pointer;
+            padding: 0.2rem;
+            font-size: 0.8rem;
+        }
+
+        /* 速查表弹窗 */
+        .cheatsheet-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .cheatsheet-modal.show {
+            display: flex;
+        }
+
+        .cheatsheet-content {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cheatsheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .cheatsheet-header h2 {
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cheatsheet-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .cheatsheet-section h3 {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        .cheatsheet-section .code-block {
+            background: #000000;
+        }
+
+        .cheatsheet-section .code-block code {
+            color: #FFFF00;
+        }
+
+        /* 快捷键提示 */
+        .shortcut-hint {
+            background: #f0f0f0;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+            color: #666;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .chapter {
+                padding: 1.2rem;
+            }
+
+            .chapter h2 {
+                font-size: 1.4rem;
+            }
+
+            .code-block code {
+                font-size: 0.8rem;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            .header-content {
+                justify-content: space-between;
+            }
+
+            .nav-buttons.show-mobile {
+                display: flex;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+        }
+
+        /* 进度指示器 */
+        .progress-bar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            height: 3px;
+            background: var(--secondary);
+            z-index: 1001;
+            transition: width 0.3s;
+        }
+
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-right: 0.3rem;
+        }
+
+        .tag.important {
+            background: #dc3545;
+            color: white;
+        }
+
+        .tag.tip {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .tag.note {
+            background: #6c757d;
+            color: white;
+        }
+
+        /* 对比表格 */
+        .compare-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .compare-col {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .compare-col h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .compare-table {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 搜索高亮 */
+        .highlight {
+            background: var(--secondary);
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* 夜间模式切换 */
+        .theme-toggle {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .dark-theme {
+            --light: #1a1a2e;
+            --text: #e0e0e0;
+            --code-bg: #0d0d14;
+        }
+
+        .dark-theme .sidebar,
+        .dark-theme .chapter,
+        .dark-theme .cheatsheet-content {
+            background: #252538;
+            color: #e0e0e0;
+        }
+
+        .dark-theme .chapter h3,
+        .dark-theme .chapter h4 {
+            color: #fff;
+        }
+
+        .dark-theme code {
+            background: #2d2d2d;
+            color: #ff6b9d;
+            border-color: #444;
+        }
+
+        /* 目录遮罩层 */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* 返回顶部 */
+        .back-to-top {
+            position: fixed;
+            bottom: 1rem;
+            right: 4rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* AI提示区域 */
+        .ai-tip {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .ai-tip h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ai-tip ul {
+            margin-left: 1.5rem;
+        }
+
+        .ai-tip li {
+            margin: 0.3rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 进度条 -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- 头部 -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 256 255">
+                    <path d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.927 36.21 63.927h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072zM92.802 19.66a11.12 11.12 0 0 1 11.13 11.13 11.12 11.12 0 0 1-11.13 11.13 11.12 11.12 0 0 1-11.13-11.13 11.12 11.12 0 0 1 11.13-11.13z" fill="#306998"/>
+                    <path d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.927-36.21-63.927h-21.61v30.356s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.838 62.518 33.838zm34.114-19.586a11.12 11.12 0 0 1-11.13-11.13 11.12 11.12 0 0 1 11.13-11.131 11.12 11.12 0 0 1 11.13 11.13 11.12 11.12 0 0 1-11.13 11.13z" fill="#FFD43B"/>
+                </svg>
+                <span>Python速成教程</span>
+            </div>
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="nav-buttons" id="navButtons">
+                <button class="nav-btn" onclick="showCheatsheet()">📋 速查表</button>
+                <button class="nav-btn" onclick="toggleSearch()">🔍 搜索</button>
+                <button class="nav-btn" onclick="toggleTheme()">🌙 夜间</button>
+                <button class="nav-btn" onclick="showChapter('chapter-goal')">🎯 目标</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 遮罩层 -->
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <!-- 侧边栏 -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-title">📚 目录导航</div>
+        <ul class="toc-list">
+            <li class="toc-item"><a href="#chapter-intro" class="toc-link active" onclick="closeSidebar()">一、Python简介与优势</a></li>
+            <li class="toc-item"><a href="#chapter-basics" class="toc-link" onclick="closeSidebar()">二、Python基础语法</a></li>
+            <li class="toc-item"><a href="#chapter-datatype" class="toc-link" onclick="closeSidebar()">三、数据类型与变量</a></li>
+            <li class="toc-item"><a href="#chapter-control" class="toc-link" onclick="closeSidebar()">四、流程控制</a></li>
+            <li class="toc-item"><a href="#chapter-function" class="toc-link" onclick="closeSidebar()">五、函数与模块</a></li>
+            <li class="toc-item"><a href="#chapter-oop" class="toc-link" onclick="closeSidebar()">六、面向对象</a></li>
+            <li class="toc-item"><a href="#chapter-collections" class="toc-link" onclick="closeSidebar()">七、常用数据结构</a></li>
+            <li class="toc-item"><a href="#chapter-file" class="toc-link" onclick="closeSidebar()">八、文件与异常</a></li>
+            <li class="toc-item"><a href="#chapter-libs" class="toc-link" onclick="closeSidebar()">九、必备库速查</a></li>
+            <li class="toc-item"><a href="#chapter-ai" class="toc-link" onclick="closeSidebar()">十、AI辅助编程</a></li>
+            <li class="toc-item"><a href="#chapter-debug" class="toc-link" onclick="closeSidebar()">十一、调试技巧</a></li>
+            <li class="toc-item"><a href="#chapter-practice" class="toc-link" onclick="closeSidebar()">十二、实战项目</a></li>
+            <li class="toc-item"><a href="#chapter-goal" class="toc-link" onclick="closeSidebar()">🎯 三天速成目标</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 目标章节放最前面 -->
+        <section id="chapter-goal" class="chapter">
+            <h2>🎯 三天速成目标规划</h2>
+
+            <div class="tip success">
+                <div class="tip-title">💡 学习策略</div>
+                <p>作为有编程基础的程序员，你不需要从头学起！关键是：<strong>理解Python与C/Java的差异 + 掌握常用语法 + 学会用AI辅助</strong></p>
+            </div>
+
+            <h3>Day 1：语法速通（目标：能读懂Python代码）</h3>
+            <ul>
+                <li>✅ 变量、数据类型、运算符</li>
+                <li>✅ 条件判断、循环语句</li>
+                <li>✅ 列表、元组、字典、集合</li>
+                <li>✅ 函数定义与调用</li>
+            </ul>
+
+            <h3>Day 2：实战入门（目标：能写简单程序）</h3>
+            <ul>
+                <li>✅ 文件读写操作</li>
+                <li>✅ 异常处理机制</li>
+                <li>✅ 常用标准库（os, json, datetime）</li>
+                <li>✅ 学会查文档和用AI写代码</li>
+            </ul>
+
+            <h3>Day 3：项目实践（目标：能独立完成小项目）</h3>
+            <ul>
+                <li>✅ 小型爬虫、数据处理脚本</li>
+                <li>✅ 使用AI辅助开发</li>
+                <li>✅ 调试和修改AI生成的代码</li>
+                <li>✅ 学会搜索和解决问题</li>
+            </ul>
+
+            <div class="ai-tip">
+                <h4>🤖 AI辅助学习技巧</h4>
+                <ul>
+                    <li>写代码前：让AI解释一段Python代码，验证理解</li>
+                    <li>写代码时：描述需求，让AI生成代码，自己修改</li>
+                    <li>遇到错误：复制错误信息给AI，让它帮你分析</li>
+                    <li>最佳实践：AI生成 → 自己理解 → 手动修改 → 真正掌握</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 第一章：Python简介 -->
+        <section id="chapter-intro" class="chapter">
+            <h2>一、Python简介与优势 <span class="shortcut-hint">5分钟</span></h2>
+
+            <h3>为什么选Python？</h3>
+            <div class="compare-table">
+                <div class="compare-col">
+                    <h4>✅ Python优势</h4>
+                    <ul>
+                        <li>语法简洁，接近自然语言</li>
+                        <li>丰富的第三方库</li>
+                        <li>AI/数据科学首选语言</li>
+                        <li>入门快，生产力高</li>
+                        <li>自动内存管理</li>
+                    </ul>
+                </div>
+                <div class="compare-col">
+                    <h4>⚠️ 与C/Java对比</h4>
+                    <ul>
+                        <li>无需编译，解释执行</li>
+                        <li>弱类型语言，变量无需声明类型</li>
+                        <li>缩进表示代码块</li>
+                        <li>不需要分号和花括号</li>
+                        <li>动态类型</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>第一个Python程序</h3>
+            <p>Python的"Hello World"极其简洁：</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>print("Hello, World!")</code>
+            </div>
+            <p>对比C语言：</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>#include <stdio.h>
+int main() {
+    printf("Hello, World!\n");
+    return 0;
+}</code>
+            </div>
+
+            <div class="tip">
+                <div class="tip-title">💡 运行方式</div>
+                <p>保存为<code>.py</code>文件，用<code>python xxx.py</code>运行，或在终端直接输入<code>python</code>进入交互模式。</p>
+            </div>
+        </section>
+
+        <!-- 第二章：基础语法 -->
+        <section id="chapter-basics" class="chapter">
+            <h2>二、Python基础语法 <span class="shortcut-hint">20分钟</span></h2>
+
+            <h3>变量与数据类型</h3>
+            <p>Python是动态类型语言，变量无需声明类型：</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 变量赋值（无需声明类型）
+name = "张三"           # 字符串
+age = 25               # 整数
+height = 1.75          # 浮点数
+is_student = True      # 布尔值
+balance = None         # 空值
+
+# 打印输出
+print(f"姓名: {name}, 年龄: {age}")
+print("Hello" + " " + "World")  # 字符串拼接</code>
+            </div>
+
+            <h3>运算符</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>运算符</th><th>说明</th><th>示例</th></tr>
+                    <tr><td>+</td><td>加法/字符串拼接</td><td><code>5 + 3 → 8, "a" + "b" → "ab"</code></td></tr>
+                    <tr><td>-</td><td>减法</td><td><code>5 - 3 → 2</code></td></tr>
+                    <tr><td>*</td><td>乘法/字符串重复</td><td><code>3 * 4 → 12, "ab" * 3 → "ababab"</code></td></tr>
+                    <tr><td>/</td><td>除法（结果为浮点数）</td><td><code>7 / 2 → 3.5</code></td></tr>
+                    <tr><td>//</td><td>整除</td><td><code>7 // 2 → 3</code></td></tr>
+                    <tr><td>%</td><td>取余</td><td><code>7 % 3 → 1</code></td></tr>
+                    <tr><td>**</td><td>幂运算</td><td><code>2 ** 3 → 8</code></td></tr>
+                    <tr><td>==, !=</td><td>等于/不等于</td><td><code>5 == 5 → True</code></td></tr>
+                    <tr><td>and, or, not</td><td>逻辑运算</td><td><code>True and False → False</code></td></tr>
+                </table>
+            </div>
+
+            <h3>类型转换</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 常用类型转换
+int("123")      # 字符串转整数 → 123
+str(123)        # 整数转字符串 → "123"
+float("3.14")   # 字符串转浮点 → 3.14
+bool(0)         # 转布尔 → False（0为假，其他为真）
+bool("")        # 空字符串为假，非空为真</code>
+            </div>
+
+            <h3>注释</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 这是单行注释
+
+"""
+这是多行注释
+可以写很多行
+"""
+
+'''
+也可以用单引号
+'''</code>
+            </div>
+
+            <div class="tip warning">
+                <div class="tip-title">⚠️ 重要区别于C/Java</div>
+                <p>Python没有<code>i++</code>这种自增运算符，只能用<code>i += 1</code>。没有switch语句，用elif代替。</p>
+            </div>
+        </section>
+
+        <!-- 第三章：数据类型 -->
+        <section id="chapter-datatype" class="chapter">
+            <h2>三、数据类型与变量 <span class="shortcut-hint">15分钟</span></h2>
+
+            <h3>字符串（String）</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 字符串定义
+s1 = '单引号'
+s2 = "双引号"
+s3 = """多行
+字符串"""
+
+# 字符串操作
+s = "Hello, World!"
+print(s[0])        # H（索引，从0开始）
+print(s[0:5])      # Hello（切片：[起始:结束]）
+print(s[-5:])      # World!（负数从末尾开始）
+print(len(s))      # 13（长度）
+print(s.upper())   # HELLO, WORLD!
+print(s.lower())   # hello, world!
+print(s.split(",")) # ['Hello', ' World!']
+print(s.replace("World", "Python"))  # Hello, Python!
+
+# f-string（格式化字符串，类似于模板字符串）
+name = "Alice"
+age = 30
+print(f"我叫{name}，今年{age}岁")</code>
+            </div>
+
+            <h3>数字（Number）</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 整数
+a = 10
+b = 0b1010    # 二进制
+c = 0o12     # 八进制
+d = 0xA      # 十六进制
+
+# 浮点数
+f = 3.14
+g = 1e5      # 科学计数法 100000.0
+
+# 数学函数（需要import math）
+import math
+print(math.sqrt(16))   # 4.0（平方根）
+print(math.pi)         # 3.141592653589793
+print(abs(-10))        # 10（绝对值）
+print(round(3.7))      # 4（四舍五入）</code>
+            </div>
+
+            <h3>布尔值与空值</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 布尔运算
+is_valid = True
+is_empty = False
+
+# False等价于：0, "", [], {}, None
+# True等价于：非零数字，非空字符串等
+
+# 条件判断
+if is_valid:
+    print("有效")
+else:
+    print("无效")</code>
+            </div>
+        </section>
+
+        <!-- 第四章：流程控制 -->
+        <section id="chapter-control" class="chapter">
+            <h2>四、流程控制 <span class="shortcut-hint">15分钟</span></h2>
+
+            <h3>条件判断</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># if-elif-else（注意冒号和缩进！）
+score = 85
+
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 60:
+    grade = "C"
+else:
+    grade = "D"
+
+print(f"成绩等级: {grade}")
+
+# 简化写法（三元表达式）
+result = "及格" if score >= 60 else "不及格"
+
+# 多个条件
+age = 25
+if age >= 18 and age < 65:
+    print("成年人")
+
+# in运算符检查成员
+name = "Alice"
+if name in ["Alice", "Bob", "Charlie"]:
+    print("在名单中")</code>
+            </div>
+
+            <h3>循环</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># for循环（遍历）
+fruits = ["苹果", "香蕉", "橙子"]
+for fruit in fruits:
+    print(fruit)
+
+# range()生成数字序列
+for i in range(5):        # 0,1,2,3,4
+    print(i)
+for i in range(1, 6):     # 1,2,3,4,5
+    print(i)
+for i in range(0, 10, 2): # 0,2,4,6,8（步长2）
+
+# while循环
+count = 0
+while count < 5:
+    print(count)
+    count += 1
+
+# 循环控制
+for i in range(10):
+    if i == 3:
+        continue   # 跳过当前，继续下一个
+    if i == 7:
+        break      # 跳出循环
+    print(i)</code>
+            </div>
+
+            <h3>列表推导式（重要！）</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># Python特有的简洁语法，替代循环
+# 格式：[表达式 for 变量 in 可迭代对象]
+
+# 传统写法
+squares = []
+for x in range(5):
+    squares.append(x ** 2)
+
+# 列表推导式（推荐）
+squares = [x ** 2 for x in range(5)]  # [0,1,4,9,16]
+
+# 带条件
+even_squares = [x ** 2 for x in range(10) if x % 2 == 0]
+# [0,4,16,36,64]
+
+# 嵌套
+matrix = [[i * j for j in range(3)] for i in range(3)]</code>
+            </div>
+        </section>
+
+        <!-- 第五章：函数 -->
+        <section id="chapter-function" class="chapter">
+            <h2>五、函数与模块 <span class="shortcut-hint">20分钟</span></h2>
+
+            <h3>函数定义</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 基本函数定义
+def greet(name):
+    """问候函数（文档字符串）"""
+    return f"Hello, {name}!"
+
+# 调用
+message = greet("Alice")
+print(message)
+
+# 默认参数
+def power(base, exponent=2):
+    return base ** exponent
+
+print(power(3))      # 9（使用默认值）
+print(power(3, 3))   # 27
+
+# 可变参数
+def sum_all(*args):
+    return sum(args)
+
+print(sum_all(1, 2, 3, 4))  # 10
+
+# 关键字参数
+def print_info(name, age, city="北京"):
+    print(f"{name}, {age}岁, 住在{city}")
+
+print_info(age=25, name="张三")  # 指定参数名，可忽略顺序
+
+# 返回多个值（实际返回元组）
+def get_stats(numbers):
+    return min(numbers), max(numbers), sum(numbers)
+
+min_val, max_val, total = get_stats([1, 5, 3, 9, 2])</code>
+            </div>
+
+            <h3>Lambda函数（匿名函数）</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># Lambda表达式（一行函数）
+square = lambda x: x ** 2
+print(square(5))  # 25
+
+# 配合内置函数使用
+numbers = [1, 2, 3, 4, 5]
+print(list(map(lambda x: x * 2, numbers)))  # [2, 4, 6, 8, 10]
+print(list(filter(lambda x: x > 3, numbers)))  # [4, 5]
+
+# 排序
+students = [("Tom", 85), ("Jerry", 92), ("Alice", 78)]
+students.sort(key=lambda x: x[1], reverse=True)  # 按分数降序</code>
+            </div>
+
+            <h3>模块导入</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 导入整个模块
+import math
+print(math.sqrt(16))
+
+# 导入指定内容
+from math import sqrt, pi
+print(sqrt(16) * pi)
+
+# 给模块起别名
+import pandas as pd
+import numpy as np
+
+# 导入时给函数起别名
+from math import sqrt as square_root
+print(square_root(16))</code>
+            </div>
+
+            <div class="tip">
+                <div class="tip-title">💡 Python标准库常用模块</div>
+                <ul>
+                    <li><code>os</code> - 操作系统功能</li>
+                    <li><code>sys</code> - Python解释器信息</li>
+                    <li><code>json</code> - JSON处理</li>
+                    <li><code>datetime</code> - 日期时间</li>
+                    <li><code>random</code> - 随机数</li>
+                    <li><code>re</code> - 正则表达式</li>
+                    <li><code>collections</code> - 高级数据结构</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 第六章：面向对象 -->
+        <section id="chapter-oop" class="chapter">
+            <h2>六、面向对象编程 <span class="shortcut-hint">20分钟</span></h2>
+
+            <h3>类和对象</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 定义类（类似Java的class）
+class Person:
+    # 类属性（所有实例共享）
+    species = "Human"
+
+    # 构造函数（用__init__，不是类名）
+    def __init__(self, name, age):
+        self.name = name      # 实例属性
+        self.age = age
+
+    # 实例方法（第一个参数是self）
+    def say_hello(self):
+        return f"Hello, I'm {self.name}"
+
+    # 字符串表示
+    def __str__(self):
+        return f"Person({self.name}, {self.age})"
+
+    # 运算符重载
+    def __eq__(self, other):
+        return self.age == other.age
+
+# 创建实例（不需要new）
+person = Person("Alice", 30)
+print(person.name)          # Alice
+print(person.say_hello())    # Hello, I'm Alice
+
+# 继承
+class Student(Person):
+    def __init__(self, name, age, grade):
+        super().__init__(name, age)  # 调用父类构造函数
+        self.grade = grade
+
+    def study(self):
+        return f"{self.name} is studying"
+
+student = Student("Bob", 15, "A")
+print(student.say_hello())   # 继承自父类的方法</code>
+            </div>
+
+            <h3>特殊方法（魔术方法）</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>class MyClass:
+    def __init__(self, value):
+        self.value = value
+
+    def __str__(self):        # 字符串表示
+        return f"MyClass({self.value})"
+
+    def __len__(self):        # len()函数
+        return self.value
+
+    def __getitem__(self, key):  # 索引访问 obj[key]
+        return f"Getting {key}"
+
+    def __call__(self):        # 像函数一样调用 obj()
+        return f"Called with value {self.value}"
+
+obj = MyClass(10)
+print(str(obj))    # __str__
+len(obj)           # __len__
+obj[0]             # __getitem__
+obj()              # __call__</code>
+            </div>
+        </section>
+
+        <!-- 第七章：数据结构 -->
+        <section id="chapter-collections" class="chapter">
+            <h2>七、常用数据结构 <span class="shortcut-hint">25分钟</span></h2>
+
+            <h3>列表（List）- 类似数组</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 创建列表
+fruits = ["苹果", "香蕉", "橙子"]
+numbers = list(range(1, 6))  # [1,2,3,4,5]
+
+# 常用操作
+fruits.append("葡萄")      # 末尾添加
+fruits.insert(1, "梨")     # 指定位置插入
+fruits.remove("香蕉")       # 删除指定元素
+popped = fruits.pop()      # 删除并返回末尾元素
+fruits[0] = "草莓"          # 修改元素
+print(fruits[0])           # 获取元素
+
+# 切片操作
+numbers = [0, 1, 2, 3, 4, 5]
+print(numbers[1:4])   # [1, 2, 3]
+print(numbers[:3])    # [0, 1, 2]
+print(numbers[3:])    # [3, 4, 5]
+print(numbers[::2])   # [0, 2, 4]（步长2）
+print(numbers[::-1])  # [5, 4, 3, 2, 1, 0]（反转）
+
+# 其他方法
+print(len(fruits))    # 长度
+print(3 in numbers)   # 是否存在
+fruits.sort()         # 排序（原地修改）
+sorted(fruits)        # 返回排序后的新列表</code>
+            </div>
+
+            <h3>元组（Tuple）- 不可变列表</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 元组创建（用圆括号，可省略）
+point = (10, 20)
+coords = 10, 20, 30  # 打包
+
+# 特点：不可变，类表+只读
+# 优点：比列表占用内存少，可作为字典key
+
+# 解包
+x, y = point
+a, b, c = coords
+
+# 函数返回多值（实际返回元组）
+def get_min_max(numbers):
+    return min(numbers), max(numbers)
+
+min_val, max_val = get_min_max([1, 5, 3])</code>
+            </div>
+
+            <h3>字典（Dict）- 键值对</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 创建字典
+person = {
+    "name": "Alice",
+    "age": 30,
+    "city": "北京"
+}
+
+# 常用操作
+print(person["name"])       # 获取值
+person["email"] = "a@b.com" # 添加/修改
+del person["age"]           # 删除
+
+# 安全获取（key不存在不报错）
+print(person.get("phone", "未知"))  # 未知（默认值）
+
+# 遍历
+for key in person:          # 遍历key
+    print(f"{key}: {person[key]}")
+
+for key, value in person.items():  # 遍历键值对
+    print(f"{key}: {value}")
+
+for value in person.values():      # 遍历值
+
+# 常用方法
+print(person.keys())    # 所有key
+print(person.values())  # 所有value
+print(person.items())   # 键值对元组列表
+person.update({"age": 31, "phone": "123"})  # 批量更新</code>
+            </div>
+
+            <h3>集合（Set）- 无序不重复</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 创建集合
+colors = {"red", "green", "blue"}
+numbers = set([1, 2, 2, 3, 3])  # {1, 2, 3}（自动去重）
+
+# 常用操作
+colors.add("yellow")     # 添加
+colors.remove("red")     # 删除（不存在会报错）
+colors.discard("red")    # 删除（不存在不报错）
+
+# 集合运算
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+
+print(a | b)   # 并集：{1,2,3,4,5,6}
+print(a & b)   # 交集：{3,4}
+print(a - b)   # 差集：{1,2}
+print(a ^ b)   # 对称差集：{1,2,5,6}
+
+# 判断关系
+print(3 in a)           # 是否存在
+print(a.issubset(b))    # 是否是子集
+print(a.issuperset(b))  # 是否是父集</code>
+            </div>
+        </section>
+
+        <!-- 第八章：文件与异常 -->
+        <section id="chapter-file" class="chapter">
+            <h2>八、文件与异常处理 <span class="shortcut-hint">20分钟</span></h2>
+
+            <h3>文件读写</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 读取文件
+with open("test.txt", "r", encoding="utf-8") as f:
+    content = f.read()              # 读取全部
+    # 或
+    lines = f.readlines()           # 读取所有行
+
+# 逐行读取（推荐）
+with open("test.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+
+# 写入文件
+with open("output.txt", "w", encoding="utf-8") as f:
+    f.write("Hello\n")              # 写入字符串
+    f.writelines(["Line1\n", "Line2\n"])  # 写入多行
+
+# 追加模式
+with open("log.txt", "a", encoding="utf-8") as f:
+    f.write("New log entry\n")
+
+# 二进制文件（图片等）
+with open("image.jpg", "rb") as f:
+    data = f.read()
+
+# JSON文件（重要！）
+import json
+
+# 写入JSON
+data = {"name": "Alice", "age": 30}
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+
+# 读取JSON
+with open("data.json", "r", encoding="utf-8") as f:
+    data = json.load(f)</code>
+            </div>
+
+            <h3>异常处理</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 基本语法
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("不能除以零")
+except Exception as e:
+    print(f"其他错误: {e}")
+else:
+    print("没有异常时执行")
+finally:
+    print("无论是否有异常都执行")
+
+# 常见异常类型
+# ZeroDivisionError - 除零
+# ValueError - 值错误
+# TypeError - 类型错误
+# KeyError - 字典key不存在
+# IndexError - 索引越界
+# FileNotFoundError - 文件不存在
+# AttributeError - 属性不存在
+
+# 主动抛出异常
+def divide(a, b):
+    if b == 0:
+        raise ValueError("除数不能为零")
+    return a / b
+
+# 捕获异常并重新抛出
+try:
+    risky_operation()
+except SpecificError:
+    # 处理特定异常
+    raise  # 重新抛出</code>
+            </div>
+
+            <div class="tip">
+                <div class="tip-title">💡 with语句的好处</div>
+                <p><code>with open()</code>会自动管理资源，确保文件在使用后正确关闭，即使发生异常也不会忘记关闭文件。</p>
+            </div>
+        </section>
+
+        <!-- 第九章：必备库 -->
+        <section id="chapter-libs" class="chapter">
+            <h2>九、必备库速查 <span class="shortcut-hint">30分钟</span></h2>
+
+            <h3>os - 操作系统接口</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>import os
+
+# 路径操作
+os.getcwd()                    # 当前目录
+os.chdir("/path/to/dir")       # 切换目录
+os.path.exists("file.txt")     # 文件是否存在
+os.path.isfile("file.txt")     # 是否是文件
+os.path.isdir("folder")        # 是否是目录
+os.path.join("folder", "file.txt")  # 拼接路径
+os.path.basename("/path/to/file.txt")  # 文件名
+os.path.dirname("/path/to/file.txt")   # 目录名
+
+# 文件操作
+os.listdir(".")                # 列出目录内容
+os.mkdir("new_folder")         # 创建目录
+os.makedirs("a/b/c")           # 递归创建目录
+os.remove("file.txt")          # 删除文件
+os.rmdir("folder")             # 删除空目录
+
+# 环境变量
+os.environ.get("PATH")         # 获取环境变量
+os.getenv("HOME")              # 获取环境变量
+
+# 执行命令
+os.system("ls -la")           # 执行shell命令（返回码）</code>
+            </div>
+
+            <h3>datetime - 日期时间</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>from datetime import datetime, timedelta, date
+
+# 获取当前时间
+now = datetime.now()
+today = date.today()
+
+# 格式化
+now.strftime("%Y-%m-%d %H:%M:%S")  # 2024-01-15 14:30:00
+now.strftime("%Y年%m月%d日")        # 2024年01月15日
+
+# 解析字符串
+dt = datetime.strptime("2024-01-15 14:30:00", "%Y-%m-%d %H:%M:%S")
+
+# 时间计算
+tomorrow = now + timedelta(days=1)
+next_week = now + timedelta(weeks=1)
+yesterday = now - timedelta(days=1)
+
+# 时间戳互转
+timestamp = now.timestamp()           # datetime -> 时间戳
+dt_from_ts = datetime.fromtimestamp(timestamp)  # 时间戳 -> datetime
+
+# 日期比较
+if now > dt:
+    print("now更大")</code>
+            </div>
+
+            <h3>json - JSON处理</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>import json
+
+# Python对象 -> JSON字符串
+data = {"name": "张三", "age": 30, "scores": [90, 85, 92]}
+json_str = json.dumps(data, ensure_ascii=False, indent=2)
+
+# JSON字符串 -> Python对象
+parsed = json.loads(json_str)
+
+# 文件操作
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+
+with open("data.json", "r", encoding="utf-8") as f:
+    data = json.load(f)</code>
+            </div>
+
+            <h3>collections - 高级容器</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>from collections import Counter, defaultdict, OrderedDict
+
+# Counter - 计数器
+words = ["apple", "banana", "apple", "cherry", "banana", "apple"]
+counter = Counter(words)
+print(counter.most_common(2))  # [('apple', 3), ('banana', 2)]
+
+# defaultdict - 带默认值的字典
+groups = defaultdict(list)
+groups["fruits"].append("apple")
+groups["fruits"].append("banana")
+print(groups["vegetables"])  # []（不会报错，自动创建空列表）
+
+# OrderedDict - 有序字典（Python 3.7+普通dict已自动有序）
+ordered = OrderedDict()
+ordered["first"] = 1
+ordered["second"] = 2</code>
+            </div>
+        </section>
+
+        <!-- 第十章：AI辅助 -->
+        <section id="chapter-ai" class="chapter">
+            <h2>十、AI辅助编程实战 <span class="shortcut-hint">核心技能</span></h2>
+
+            <div class="ai-tip">
+                <h4>🤖 AI写代码的正确姿势</h4>
+                <p>用AI写代码不是"复制粘贴"，而是：<strong>描述需求 → AI生成 → 理解代码 → 修改调试 → 真正掌握</strong></p>
+            </div>
+
+            <h3>如何向AI描述需求</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># ❌ 模糊描述（AI难以理解）
+"帮我写个函数处理数据"
+
+# ✅ 清晰描述（明确需求）
+"""
+用Python写一个函数：
+1. 输入：一个CSV文件路径
+2. 处理：读取CSV，统计每列的数据类型和缺失值数量
+3. 输出：一个字典，key是列名，value是{"type": 类型, "missing": 数量}
+4. 异常处理：如果文件不存在，返回空字典
+"""
+
+# ✅ 给出示例
+"""
+将以下Java代码转换为Python：
+public class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+}
+"""</code>
+            </div>
+
+            <h3>常用AI编程场景</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>场景</th><th>提示词模板</th></tr>
+                    <tr><td>代码翻译</td><td>"将以下Java代码转换为Python: [代码]"</td></tr>
+                    <tr><td>代码解释</td><td>"解释这段Python代码的作用: [代码]"</td></tr>
+                    <tr><td>错误调试</td><td>"我运行这段代码报错: [错误信息]，帮我分析原因"</td></tr>
+                    <tr><td>代码优化</td><td>"优化这段代码，提高性能/可读性: [代码]"</td></tr>
+                    <tr><td>添加注释</td><td>"给这段代码添加详细的中文注释: [代码]"</td></tr>
+                    <tr><td>单元测试</td><td>"为这个函数编写单元测试: [函数]"</td></tr>
+                    <tr><td>需求实现</td><td>"我需要一个[具体功能描述]的Python代码"</td></tr>
+                </table>
+            </div>
+
+            <h3>处理AI返回的代码</h3>
+            <div class="tip">
+                <div class="tip-title">💡 正确流程</div>
+                <ol>
+                    <li><strong>理解代码</strong>：逐行阅读AI生成的代码，确保理解每行作用</li>
+                    <li><strong>测试运行</strong>：先运行代码，观察输出是否符合预期</li>
+                    <li><strong>修改调试</strong>：根据需求修改细节，调整逻辑</li>
+                    <li><strong>异常处理</strong>：检查边界情况，添加异常处理</li>
+                    <li><strong>代码优化</strong>：重构变量名，添加注释，提高可读性</li>
+                </ol>
+            </div>
+
+            <h3>常见Python代码模板</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># ===== 1. 读取文件并处理 =====
+import os
+import json
+
+def read_and_process(filepath):
+    if not os.path.exists(filepath):
+        return None
+    with open(filepath, 'r', encoding='utf-8') as f:
+        return f.read()
+
+# ===== 2. 命令行参数处理 =====
+import sys
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if len(args) < 2:
+        print("用法: python script.py arg1 arg2")
+        sys.exit(1)
+    # 处理参数...
+
+# ===== 3. 日志记录 =====
+import logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# ===== 4. 带重试的网络请求 =====
+import time
+def retry_request(func, max_retries=3):
+    for i in range(max_retries):
+        try:
+            return func()
+        except Exception as e:
+            if i == max_retries - 1:
+                raise
+            time.sleep(1)</code>
+            </div>
+        </section>
+
+        <!-- 第十一章：调试 -->
+        <section id="chapter-debug" class="chapter">
+            <h2>十一、调试技巧 <span class="shortcut-hint">15分钟</span></h2>
+
+            <h3>基础调试方法</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code># 1. print调试（最简单）
+def buggy_function(data):
+    print(f"DEBUG: input = {data}")  # 添加打印
+    result = complex_calculation(data)
+    print(f"DEBUG: result = {result}")
+    return result
+
+# 2. assert断言
+def divide(a, b):
+    assert b != 0, "除数不能为零"  # 条件不满足时抛出异常
+    return a / b
+
+# 3. logging模块（生产环境推荐）
+import logging
+logging.basicConfig(level=logging.DEBUG)
+logger = logging.getLogger(__name__)
+
+def my_function(data):
+    logger.debug(f"Input: {data}")
+    logger.info("Processing...")
+    logger.warning("Something might be wrong")
+    logger.error("An error occurred")
+
+# 4. pdb调试器
+import pdb
+pdb.set_trace()  # 程序会在此处暂停，进入交互式调试</code>
+            </div>
+
+            <h3>pdb常用命令</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>命令</th><th>作用</th></tr>
+                    <tr><td><code>n</code></td><td>执行下一行</td></tr>
+                    <tr><td><code>s</code></td><td>进入函数内部</td></tr>
+                    <tr><td><code>c</code></td><td>继续执行直到断点</td></tr>
+                    <tr><td><code>p 变量名</code></td><td>打印变量值</td></tr>
+                    <tr><td><code>l</code></td><td>查看当前代码</td></tr>
+                    <tr><td><code>q</code></td><td>退出调试器</td></tr>
+                    <tr><td><code>h</code></td><td>帮助</td></tr>
+                </table>
+            </div>
+
+            <h3>IDE调试技巧</h3>
+            <ul>
+                <li><strong>VS Code</strong>：安装Python扩展，点击代码行号左侧设置断点，按F5启动调试</li>
+                <li><strong>PyCharm</strong>：点击代码行号左侧设置断点，Shift+F9启动调试</li>
+                <li><strong>在线IDE</strong>：如Google Colab，有内置调试功能</li>
+            </ul>
+
+            <h3>常见错误排查</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>错误类型</th><th>常见原因</th></tr>
+                    <tr><td>IndentationError</td><td>缩进不一致，Tab和空格混用</td></tr>
+                    <tr><td>SyntaxError</td><td>语法错误，括号、引号不匹配</td></tr>
+                    <tr><td>NameError</td><td>变量未定义或拼写错误</td></tr>
+                    <tr><td>TypeError</td><td>类型不匹配，如字符串+数字</td></tr>
+                    <tr><td>IndexError</td><td>列表索引越界</td></tr>
+                    <tr><td>KeyError</td><td>字典key不存在</td></tr>
+                    <tr><td>FileNotFoundError</td><td>文件路径错误或文件不存在</td></tr>
+                    <tr><td>UnicodeError</td><td>编码问题，尝试指定encoding='utf-8'</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 第十二章：实战 -->
+        <section id="chapter-practice" class="chapter">
+            <h2>十二、实战项目建议 <span class="shortcut-hint">三天目标</span></h2>
+
+            <h3>Day 1 项目：数据处理脚本</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>"""
+需求：读取CSV文件，处理数据，输出统计报告
+"""
+import csv
+from collections import Counter
+
+def analyze_sales(csv_path):
+    """分析销售数据"""
+    # 读取CSV
+    with open(csv_path, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        data = list(reader)
+
+    # 统计分析
+    total_amount = sum(float(row['金额']) for row in data)
+    products = Counter(row['商品'] for row in data)
+
+    # 输出报告
+    report = f"""
+    ===== 销售报告 =====
+    总订单数: {len(data)}
+    总金额: {total_amount:.2f}
+    ===== 热销商品 =====
+    """
+    for product, count in products.most_common(5):
+        report += f"{product}: {count}笔\n"
+
+    print(report)
+    return report
+
+if __name__ == "__main__":
+    analyze_sales("sales.csv")</code>
+            </div>
+
+            <h3>Day 2 项目：批量文件处理</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>"""
+需求：批量重命名文件夹中的文件
+"""
+import os
+import re
+
+def batch_rename(folder_path, pattern, replacement):
+    """批量重命名文件"""
+    if not os.path.exists(folder_path):
+        print(f"文件夹不存在: {folder_path}")
+        return
+
+    renamed_count = 0
+    for filename in os.listdir(folder_path):
+        old_path = os.path.join(folder_path, filename)
+        if not os.path.isfile(old_path):
+            continue
+
+        # 应用替换规则
+        new_filename = re.sub(pattern, replacement, filename)
+        new_path = os.path.join(folder_path, new_filename)
+
+        if old_path != new_path:
+            os.rename(old_path, new_path)
+            print(f"重命名: {filename} -> {new_filename}")
+            renamed_count += 1
+
+    print(f"\n完成！共重命名 {renamed_count} 个文件")
+
+# 使用示例
+if __name__ == "__main__":
+    # 去除文件名中的空格
+    batch_rename("./files", r"\s+", "_")
+
+    # 批量添加前缀
+    batch_rename("./files", r"^(.*)$", r"2024_\1")</code>
+            </div>
+
+            <h3>Day 3 项目：简单爬虫</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                <code>"""
+需求：抓取网页标题（使用requests库）
+安装：pip install requests beautifulsoup4
+"""
+import requests
+from bs4 import BeautifulSoup
+import json
+
+def fetch_page_title(url):
+    """获取网页标题"""
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()  # 检查HTTP错误
+
+        soup = BeautifulSoup(response.text, 'html.parser')
+        title = soup.find('title').get_text() if soup.find('title') else "无标题"
+
+        return {"url": url, "title": title.strip()}
+    except Exception as e:
+        return {"url": url, "error": str(e)}
+
+def crawl_urls(urls, output_file="results.json"):
+    """批量抓取URL"""
+    results = []
+    for url in urls:
+        print(f"正在抓取: {url}")
+        result = fetch_page_title(url)
+        results.append(result)
+        print(f"  标题: {result.get('title', result.get('error'))}")
+
+    # 保存结果
+    with open(output_file, 'w', encoding='utf-8') as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
+
+    print(f"\n结果已保存到: {output_file}")
+    return results
+
+# 使用示例
+if __name__ == "__main__":
+    urls = [
+        "https://www.python.org",
+        "https://github.com",
+        "https://www.baidu.com"
+    ]
+    crawl_urls(urls)</code>
+            </div>
+
+            <div class="tip success">
+                <div class="tip-title">🎉 学习完成！</div>
+                <p>完成这些项目后，你应该能够：</p>
+                <ul>
+                    <li>独立读写文件和CSV/JSON数据</li>
+                    <li>使用AI辅助编写和修改代码</li>
+                    <li>独立调试和解决常见错误</li>
+                    <li>完成日常的数据处理任务</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- 书签按钮 -->
+    <div class="bookmark">
+        <div class="bookmark-panel" id="bookmarkPanel">
+            <div id="bookmarkList"></div>
+            <button class="nav-btn" style="width:100%;margin-top:0.5rem" onclick="clearAllBookmarks()">清空书签</button>
+        </div>
+        <button class="bookmark-btn" onclick="toggleBookmarkPanel()">📑</button>
+    </div>
+
+    <!-- 返回顶部 -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+    <!-- 速查表弹窗 -->
+    <div class="cheatsheet-modal" id="cheatsheetModal">
+        <div class="cheatsheet-content">
+            <div class="cheatsheet-header">
+                <h2>📋 Python速查表</h2>
+                <button class="close-btn" onclick="hideCheatsheet()">×</button>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>基础语法</h3>
+                <div class="code-block">
+                    <code># 变量与类型
+x = 10                 # int
+y = 3.14              # float
+s = "hello"           # str
+b = True              # bool
+n = None              # None
+
+# 格式化输出
+name = "Alice"
+print(f"Hello, {name}")  # f-string
+print("Hello, %s" % name)  # 旧式
+
+# 类型转换
+int("123")    # str -> int
+str(123)      # int -> str
+float("3.14") # str -> float
+bool(0)       # 转布尔</code>
+                </div>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>数据结构</h3>
+                <div class="code-block">
+                    <code># 列表 List
+lst = [1, 2, 3]
+lst.append(4)
+lst[0]         # 索引
+lst[1:3]       # 切片
+len(lst)       # 长度
+sorted(lst)    # 排序
+
+# 字典 Dict
+d = {"a": 1, "b": 2}
+d["c"] = 3
+d.get("a", 0)  # 安全获取
+d.keys()
+d.values()
+d.items()
+
+# 集合 Set
+s = {1, 2, 3}
+s.add(4)
+s.remove(1)    # 存在则删除
+s | t          # 并集
+s & t          # 交集
+
+# 元组 Tuple（不可变）
+t = (1, 2, 3)
+x, y, z = t    # 解包</code>
+                </div>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>流程控制</h3>
+                <div class="code-block">
+                    <code># 条件判断
+if x > 0:
+    print("正数")
+elif x == 0:
+    print("零")
+else:
+    print("负数")
+
+# 三元表达式
+result = "正" if x > 0 else "非正"
+
+# for循环
+for i in range(5):      # 0-4
+    print(i)
+for item in lst:
+    print(item)
+
+# while循环
+while condition:
+    do_something()
+
+# 列表推导式
+[x**2 for x in range(5)]     # [0,1,4,9,16]
+[x for x in lst if x > 3]    # 过滤</code>
+                </div>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>函数</h3>
+                <div class="code-block">
+                    <code>def func(a, b=10, *args, **kwargs):
+    """文档字符串"""
+    return a + b
+
+# Lambda
+square = lambda x: x**2
+
+# 常用内置函数
+len()      # 长度
+range()    # 数字序列
+enumerate() # 带索引
+zip()      # 合并多个列表
+map()      # 对每个元素操作
+filter()   # 过滤
+sorted()   # 排序</code>
+                </div>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>文件操作</h3>
+                <div class="code-block">
+                    <code># 读取
+with open("file.txt", "r") as f:
+    content = f.read()
+    lines = f.readlines()
+
+# 写入
+with open("file.txt", "w") as f:
+    f.write("hello\n")
+
+# JSON
+import json
+json.dump(data, f)
+data = json.load(f)
+
+# 路径
+import os
+os.path.join("dir", "file.txt")
+os.path.exists("file.txt")
+os.listdir(".")</code>
+                </div>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>异常处理</h3>
+                <div class="code-block">
+                    <code>try:
+    risky_code()
+except ValueError as e:
+    print(f"值错误: {e}")
+except Exception as e:
+    print(f"其他错误: {e}")
+else:
+    print("无异常时执行")
+finally:
+    print("无论是否异常都执行")
+
+# 常见异常
+IndexError, KeyError, TypeError
+ValueError, AttributeError
+FileNotFoundError, ZeroDivisionError</code>
+                </div>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>常用模块</h3>
+                <div class="code-block">
+                    <code># os - 操作系统
+import os
+os.getcwd(), os.listdir()
+os.mkdir(), os.remove()
+os.path.exists(), os.path.join()
+
+# datetime - 日期时间
+from datetime import datetime, timedelta
+datetime.now().strftime("%Y-%m-%d")
+
+# collections - 容器
+from collections import Counter, defaultdict
+Counter(lst).most_common(5)
+
+# re - 正则表达式
+import re
+re.search(r"\d+", string)
+re.findall(r"\w+", string)</code>
+                </div>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>类与对象</h3>
+                <div class="code-block">
+                    <code>class MyClass:
+    def __init__(self, name):
+        self.name = name
+
+    def method(self):
+        return f"Hello, {self.name}"
+
+class Child(Parent):
+    def __init__(self, name, age):
+        super().__init__(name)
+        self.age = age</code>
+                </div>
+            </div>
+
+            <div class="cheatsheet-section">
+                <h3>pip命令</h3>
+                <div class="code-block">
+                    <code>pip install package      # 安装
+pip install -r requirements.txt  # 从文件安装
+pip uninstall package    # 卸载
+pip list                  # 列出已安装
+pip show package          # 显示包信息
+pip freeze > requirements.txt  # 导出依赖</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 搜索弹窗 -->
+    <div class="cheatsheet-modal" id="searchModal">
+        <div class="cheatsheet-content" style="max-width: 600px;">
+            <div class="cheatsheet-header">
+                <h2>🔍 搜索</h2>
+                <button class="close-btn" onclick="hideSearch()">×</button>
+            </div>
+            <input type="text" id="searchInput" placeholder="输入关键词搜索..."
+                   style="width:100%;padding:1rem;font-size:1rem;border:2px solid #ddd;border-radius:8px;"
+                   onkeyup="handleSearch(event)">
+            <div id="searchResults" style="margin-top:1rem;max-height:400px;overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <script>
+        // 书签功能
+        let bookmarks = JSON.parse(localStorage.getItem('pythonBookmarks') || '[]');
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('show');
+            document.getElementById('overlay').classList.toggle('show');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('dark-theme') ? '☀️ 白天' : '🌙 夜间';
+        }
+
+        function toggleBookmarkPanel() {
+            document.getElementById('bookmarkPanel').classList.toggle('show');
+        }
+
+        function addBookmark(id) {
+            const element = document.getElementById(id);
+            const title = element.querySelector('h2, h3')?.textContent || id;
+
+            if (!bookmarks.find(b => b.id === id)) {
+                bookmarks.push({ id, title });
+                localStorage.setItem('pythonBookmarks', JSON.stringify(bookmarks));
+                updateBookmarkList();
+                alert('书签已添加！');
+            } else {
+                alert('已添加过该书签');
+            }
+        }
+
+        function removeBookmark(id) {
+            bookmarks = bookmarks.filter(b => b.id !== id);
+            localStorage.setItem('pythonBookmarks', JSON.stringify(bookmarks));
+            updateBookmarkList();
+        }
+
+        function clearAllBookmarks() {
+            if (confirm('确定要清空所有书签吗？')) {
+                bookmarks = [];
+                localStorage.setItem('pythonBookmarks', JSON.stringify(bookmarks));
+                updateBookmarkList();
+            }
+        }
+
+        function updateBookmarkList() {
+            const list = document.getElementById('bookmarkList');
+            if (bookmarks.length === 0) {
+                list.innerHTML = '<p style="color:#999;text-align:center">暂无书签</p>';
+                return;
+            }
+            list.innerHTML = bookmarks.map(b => `
+                <div class="bookmark-item">
+                    <span onclick="goToBookmark('${b.id}')">${b.title}</span>
+                    <span class="bookmark-delete" onclick="removeBookmark('${b.id}')">×</span>
+                </div>
+            `).join('');
+        }
+
+        function goToBookmark(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            toggleBookmarkPanel();
+        }
+
+        // 速查表
+        function showCheatsheet() {
+            document.getElementById('cheatsheetModal').classList.add('show');
+        }
+
+        function hideCheatsheet() {
+            document.getElementById('cheatsheetModal').classList.remove('show');
+        }
+
+        // 搜索
+        function toggleSearch() {
+            document.getElementById('searchModal').classList.add('show');
+            document.getElementById('searchInput').focus();
+        }
+
+        function hideSearch() {
+            document.getElementById('searchModal').classList.remove('show');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResults').innerHTML = '';
+        }
+
+        function handleSearch(e) {
+            if (e.key === 'Escape') {
+                hideSearch();
+                return;
+            }
+            if (e.key !== 'Enter') return;
+
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!query) return;
+
+            const chapters = document.querySelectorAll('.chapter');
+            const results = [];
+
+            chapters.forEach(chapter => {
+                const title = chapter.querySelector('h2')?.textContent || '';
+                const content = chapter.textContent.toLowerCase();
+
+                if (title.toLowerCase().includes(query) || content.includes(query)) {
+                    const id = chapter.id;
+                    const h2 = chapter.querySelector('h2');
+                    results.push({ id, title: h2?.textContent || id });
+                }
+            });
+
+            const resultsDiv = document.getElementById('searchResults');
+            if (results.length === 0) {
+                resultsDiv.innerHTML = '<p style="color:#999">未找到相关内容</p>';
+            } else {
+                resultsDiv.innerHTML = results.map(r => `
+                    <div class="bookmark-item" onclick="goToBookmark('${r.id}'); hideSearch();">
+                        <span>${r.title}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // 显示指定章节
+        function showChapter(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 复制代码
+        function copyCode(btn) {
+            const code = btn.parentElement.querySelector('code');
+            navigator.clipboard.writeText(code.textContent).then(() => {
+                btn.textContent = '已复制!';
+                setTimeout(() => btn.textContent = '复制', 1500);
+            });
+        }
+
+        // 返回顶部
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 进度条和返回顶部按钮
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // 返回顶部按钮
+            const backToTop = document.getElementById('backToTop');
+            if (scrollTop > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+
+            // 更新目录高亮
+            const chapters = document.querySelectorAll('.chapter');
+            let currentId = '';
+            chapters.forEach(chapter => {
+                const rect = chapter.getBoundingClientRect();
+                if (rect.top <= 150) {
+                    currentId = chapter.id;
+                }
+            });
+
+            document.querySelectorAll('.toc-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 键盘快捷键
+        document.addEventListener('keydown', (e) => {
+            // Ctrl/Cmd + B 书签
+            if ((e.ctrlKey || e.metaKey) && e.key === 'b') {
+                e.preventDefault();
+                toggleBookmarkPanel();
+            }
+            // Ctrl/Cmd + K 速查表
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                showCheatsheet();
+            }
+            // Ctrl/Cmd + F 搜索
+            if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                e.preventDefault();
+                toggleSearch();
+            }
+            // Escape 关闭弹窗
+            if (e.key === 'Escape') {
+                hideCheatsheet();
+                hideSearch();
+                closeSidebar();
+            }
+        });
+
+        // 右键菜单添加书签
+        document.addEventListener('contextmenu', (e) => {
+            const chapter = e.target.closest('.chapter');
+            if (chapter) {
+                e.preventDefault();
+                addBookmark(chapter.id);
+            }
+        });
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateBookmarkList();
+
+            // 为所有章节添加右键菜单提示
+            document.querySelectorAll('.chapter').forEach(chapter => {
+                chapter.title = '右键点击添加书签';
+            });
+        });
+    </script>
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.inland-security-footer {
+  position: fixed;
+  z-index: 10;
+  bottom: 0;
+  right: 0;
+  width: fit-content;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tooltip-container {
+  position: relative;
+}
+
+.trigger-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.minimax-link {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 300;
+  color: #adadad;
+  text-decoration: none;
+}
+
+.minimax-link:visited {
+  color: #adadad;
+}
+
+.minimax-link:hover {
+  color: #666666;
+}
+
+.tooltip-content {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  padding-bottom: 16px; /* 8px 内容间距 + 8px 用于鼠标移动的透明区域 */
+  font-size: 12px;
+  line-height: 17px;
+  background-color: #fafafa;
+  border-radius: 12px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #171717;
+}
+
+/* 创建透明的连接区域，让鼠标可以平滑移动到 tooltip */
+.tooltip-content::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+.tooltip-container:hover .tooltip-content {
+  display: flex;
+}
+
+.info-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.beian-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #171717;
+}
+
+.beian-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 2px;
+}
+
+.underline-text {
+  color: #171717;
+  text-decoration: underline;
+}
+
+.underline-text:hover {
+  color: #000000;
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .trigger-content {
+    background-color: transparent;
+  }
+
+  .minimax-link,
+  .minimax-link:visited {
+    color: #666666;
+  }
+
+  .minimax-link:hover {
+    color: #adadad;
+  }
+
+  .tooltip-content {
+    background-color: #262626;
+    color: #ededed;
+  }
+
+  .beian-link,
+  .underline-text {
+    color: #ededed;
+  }
+
+  .underline-text:hover {
+    color: #ffffff;
+  }
+}
+
+</style>
+<div class="inland-security-footer">
+  <div class="tooltip-container">
+    <div class="trigger-content">
+      <a href="https://www.minimaxi.com/" target="_blank" rel="noreferrer" class="minimax-link">
+        <span>© 2026 MiniMax</span>
+      </a>
+    </div>
+    <div class="tooltip-content">
+      <section class="info-section">
+        <span>上海稀宇科技有限公司</span>
+      </section>
+
+      <section class="info-section">
+        <a class="beian-link" href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31010402010179" target="_blank" rel="noreferrer">
+          <img alt="hailuo-beian-icon" src="https://cdn.hailuoai.com/hailuo-video-web/public_assets/223037d3-79fd-4db0-a456-749f38a6a14b.png" class="beian-icon">
+          <span class="underline-text">沪公网安备31010402010179号</span>
+        </a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer" class="underline-text">
+          沪ICP备2023003282号-38
+        </a>
+      </section>
+
+      <section class="info-section">
+        <span>模型名称：MiniMax</span>
+        <span>备案号：Shanghai-MiniMax-202505230046</span>
+      </section>
+
+      <section class="info-section">
+        <a href="https://agent.minimaxi.com/doc/zh/terms-of-service.html" target="_blank" rel="noreferrer" class="underline-text">
+          用户协议
+        </a>
+        <a href="https://agent.minimaxi.com/doc/zh/privacy-policy.html" target="_blank" rel="noreferrer" class="underline-text">
+          隐私政策
+        </a>
+      </section>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+</body>
+</html>
